@@ -30,10 +30,10 @@ using System.ComponentModel;
 
 namespace BH.oM.Adapter
 {
-    [Description("The fileSettings, file name and directory, to use with an adapter for push and pull")]
+    [Description("The fileSettings, file name and directory, to use with an adapter for push and pull.")]
     public class FileSettings : BHoMObject
     {
-        [Description("The name of the file, including the file extension")]
+        [Description("The name of the file, including the file extension.")]
         public virtual string FileName { get; set; } = "";
 
         [Description("The folder directory on your computer where the file is to be located. Directory should not include the name of the file.")]

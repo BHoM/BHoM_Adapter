@@ -27,14 +27,14 @@ using System.ComponentModel;
 
 namespace BH.Tests.Adapter
 {
-    [Description("")]
+    [Description("Adapter ID fragment used by the test StructuralAdapter.")]
     public class StructuralAdapterId : IAdapterId
     {
         /***************************************************/
         /**** Properties                                ****/
         /***************************************************/
 
-        [Description("")]
+        [Description("Id of the object in the test StructuralAdapter.")]
         public virtual object Id { get; set; }
 
 

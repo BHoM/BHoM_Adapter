@@ -27,11 +27,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel;
 
 namespace BH.Adapter.Tests
 {
     public static partial class Create
     {
+        [Description("Creates a random object of type T. Returns the default value of T if T is an interface.")]
         public static T RandomObject<T>() where T : IObject
         {
             if (typeof(T).IsInterface)
