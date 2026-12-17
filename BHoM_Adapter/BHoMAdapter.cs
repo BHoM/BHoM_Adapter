@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -38,7 +38,7 @@ namespace BH.Adapter
 
         public Type AdapterIdFragmentType { get; set; }
 
-        [Description("Modules containing adapter functionality")]
+        [Description("Modules containing adapter functionality.")]
         public ModuleSet AdapterModules { get; set; } = new ModuleSet();
 
         [Description("Object comparers to be used within a specific Adapter." +
@@ -99,6 +99,7 @@ namespace BH.Adapter
         }
     }
 }
+
 
 
 

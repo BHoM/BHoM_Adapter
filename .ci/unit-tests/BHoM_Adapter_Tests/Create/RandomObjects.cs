@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -28,16 +28,19 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel;
 
 namespace BH.Adapter.Tests
 {
     public static partial class Create
     {
+        [Description("Creates a list of random objects of type T, optionally with a progressive id fragment and a name.")]
         public static List<T> RandomObjects<T>(int count = 100, bool assignIdFragmentWithProgressiveId = false, bool assignObjectName = false, string objectNamePrefix = "bar_") where T : IObject
         {
             return RandomBHoMObjects(typeof(T), count, assignIdFragmentWithProgressiveId, assignObjectName, objectNamePrefix).OfType<T>().ToList();
         }
 
+        [Description("Creates a list of random BHoMObjects of the given type, optionally with a progressive id fragment and a name.")]
         public static List<IBHoMObject> RandomBHoMObjects(Type t, int count = 100, bool assignIdFragmentWithProgressiveId = false, bool assignObjectName = false, string objectNamePrefix = "bar_")
         {
             List<IBHoMObject> objs = new List<IBHoMObject>();
@@ -70,6 +73,7 @@ namespace BH.Adapter.Tests
             return objs;
         }
 
+        [Description("Creates a list of random objects of the given type.")]
         public static List<IObject> RandomIObjects(Type t, int count = 100)
         {
             List<IObject> objs = new List<IObject>();
@@ -85,5 +89,6 @@ namespace BH.Adapter.Tests
         }
     }
 }
+
 
 

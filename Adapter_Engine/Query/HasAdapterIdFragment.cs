@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -39,6 +39,10 @@ namespace BH.Engine.Adapter
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Checks whether an object has a fragment of the specified adapter ID type.")]
+        [Input("iBHoMObject", "Object to check.")]
+        [Input("fragmentType", "Type of adapter ID fragment to look for.")]
+        [Output("hasFragment", "True if the object has a fragment of the specified type. False if the object is null.")]
         public static bool HasAdapterIdFragment(this IBHoMObject iBHoMObject, Type fragmentType)
         {
             if (iBHoMObject == null)
@@ -57,6 +61,7 @@ namespace BH.Engine.Adapter
         }
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -32,6 +32,7 @@ using System.Collections;
 using BH.oM.Geometry;
 using BH.oM.Structure.Constraints;
 using BH.oM.Structure.Loads;
+using BH.oM.Base.Attributes;
 
 
 namespace BH.Adapter.Modules
@@ -67,6 +68,9 @@ namespace BH.Adapter.Modules
         /**** Constructors                              ****/
         /***************************************************/
 
+        [Description("Creates a module that gets the elements of GravityLoads that have no adapter ID of the type expected by the adapter.")]
+        [Input("adapter", "Adapter whose AdapterIdFragmentType is used to check the elements.")]
+        [Output("module", "Dependency module for GravityLoads.")]
         public GetGravityLoadElementsWithoutID(IBHoMAdapter adapter)
         {
             m_adapter = adapter;
@@ -79,6 +83,7 @@ namespace BH.Adapter.Modules
         /***************************************************/
     }
 }
+
 
 
 

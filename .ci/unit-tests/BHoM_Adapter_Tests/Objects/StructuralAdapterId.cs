@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -27,14 +27,14 @@ using System.ComponentModel;
 
 namespace BH.Tests.Adapter
 {
-    [Description("")]
+    [Description("Adapter ID fragment used by the test StructuralAdapter.")]
     public class StructuralAdapterId : IAdapterId
     {
         /***************************************************/
         /**** Properties                                ****/
         /***************************************************/
 
-        [Description("")]
+        [Description("Id of the object in the test StructuralAdapter.")]
         public virtual object Id { get; set; }
 
 
@@ -42,6 +42,7 @@ namespace BH.Tests.Adapter
 
     }
 }
+
 
 
 

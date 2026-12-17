@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -44,6 +44,7 @@ namespace BH.Engine.Adapter
         [Input("objects", "Objects to group. The dependency of these objects will also be gathered recursively and included in the output.")]
         [Input("pushType", "PushType provided in the Push.")]
         [Input("adapter", "The DependencyTypes will be gathered from this Adapter instance.")]
+        [Output("objectsPerType", "Objects and their recursive dependencies, grouped by type and push type.")]
         public static Dictionary<Tuple<Type, PushType>, List<IBHoMObject>> GetObjectsAndRecursiveDependencies(this IEnumerable<IBHoMObject> objects, PushType pushType, IBHoMAdapter adapter)
         {
             // Group the objects by their specific type.
@@ -96,5 +97,6 @@ namespace BH.Engine.Adapter
         /***************************************************/
     }
 }
+
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -32,9 +32,9 @@ namespace BH.Engine.Adapter
 {
     public static partial class Query
     {
-        [Description("Queries the full file path to where the file is located on your computer, for use with the file settings")]
-        [Input("fileSettings", "The file settings object which contains the file path data")]
-        [Output("fullFilePath", "The full file path for the file settings")]
+        [Description("Queries the full file path to where the file is located on your computer, for use with the file settings.")]
+        [Input("fileSettings", "The file settings object which contains the file path data.")]
+        [Output("fullFilePath", "The full file path for the file settings.")]
         public static string GetFullFileName(this FileSettings fileSettings)
         {
             if(fileSettings == null)
@@ -47,6 +47,7 @@ namespace BH.Engine.Adapter
         }
     }
 }
+
 
 
 

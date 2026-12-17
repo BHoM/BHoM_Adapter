@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -30,16 +30,17 @@ using System.ComponentModel;
 
 namespace BH.oM.Adapter
 {
-    [Description("The fileSettings, file name and directory, to use with an adapter for push and pull")]
+    [Description("The fileSettings, file name and directory, to use with an adapter for push and pull.")]
     public class FileSettings : BHoMObject
     {
-        [Description("The name of the file, including the file extension")]
+        [Description("The name of the file, including the file extension.")]
         public virtual string FileName { get; set; } = "";
 
         [Description("The folder directory on your computer where the file is to be located. Directory should not include the name of the file.")]
         public virtual string Directory { get; set; } = "";
     }
 }
+
 
 
 

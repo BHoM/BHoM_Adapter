@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -41,6 +41,7 @@ namespace BH.Tests.Adapter.Structure
     {
         StructuralAdapter sa;
         [SetUp]
+        [Description("Creates a new StructuralAdapter and clears the recorded events before each test.")]
         public void Setup()
         {
             sa = new StructuralAdapter();
@@ -58,6 +59,7 @@ namespace BH.Tests.Adapter.Structure
 
         [Test]
         [TestCaseSource(nameof(GetTestContainers))]
+        [Description("Checks that the objects held in a container are unpacked and created when the container is pushed.")]
         public void UnpackObjsDuringPush<T>(TestContainer<T> container, int numberOfTypes, int minTotalObjects)
         {
             sa.Push(new List<object>() { container });
@@ -68,6 +70,7 @@ namespace BH.Tests.Adapter.Structure
         }
 
         [Test]
+        [Description("Checks that pushed objects are grouped under their parent interface, so that both the input SteelSections and the generated AluminiumSections are created as ISectionProperty.")]
         public void GroupByParentInterface()
         {
             List<object> inputObjects = new List<object>();
@@ -83,6 +86,7 @@ namespace BH.Tests.Adapter.Structure
 
 
         [Test]
+        [Description("Checks that pushing bars, bar loads and loadcases creates the object types in dependency order.")]
         public void DependencyOrder_BarLoads()
         {
             List<object> inputObjects = new List<object>();
@@ -108,6 +112,7 @@ namespace BH.Tests.Adapter.Structure
 
 
         [Test]
+        [Description("Checks that pushing most types of structural objects creates the object types in dependency order.")]
         public void DependencyOrder_MostStructuralObjects()
         {
             List<object> inputObjects = new List<object>();
@@ -144,6 +149,7 @@ namespace BH.Tests.Adapter.Structure
         }
 
         [Test]
+        [Description("Checks that an UpdateOnly push updates the input objects and creates their dependencies, each in dependency order.")]
         public void Dependecies_UpdateOnly()
         {
             List<IBHoMObject> inputObjects = new List<IBHoMObject>();
@@ -174,6 +180,7 @@ namespace BH.Tests.Adapter.Structure
         }
 
         [Test]
+        [Description("Checks that different section types are grouped and created together as ISectionProperty, after their materials.")]
         public void DependencyOrder_MultipleSectionTypes()
         {
             List<object> inputObjects = new List<object>();
@@ -200,6 +207,7 @@ namespace BH.Tests.Adapter.Structure
         }
 
         [Test]
+        [Description("Checks that when a type is pushed with both UpdateOnly and FullPush, the UpdateOnly group comes first in the dependency order.")]
         public void DependencyOrder_UpdateAndFullPush()
         {
             List<object> inputObjects = new List<object>();
@@ -224,6 +232,7 @@ namespace BH.Tests.Adapter.Structure
         }
 
         [Test]
+        [Description("Checks that pushing loads whose elements have no adapter ID also creates the elements and their dependencies, in dependency order.")]
         public void DependencyOrder_CreateLoadNoObjectsWithIds()
         {
             List<BarUniformlyDistributedLoad> loads = Create.RandomObjects<BarUniformlyDistributedLoad>(3);
@@ -245,6 +254,7 @@ namespace BH.Tests.Adapter.Structure
         }
 
         [Test]
+        [Description("Checks that pushing a load whose elements all have an adapter ID does not create the elements again.")]
         public void DependencyOrder_CreateLoadAllObjectsWithIds()
         {
             List<Bar> bars = Create.RandomObjects<Bar>(10);
@@ -264,6 +274,7 @@ namespace BH.Tests.Adapter.Structure
         }
 
         [Test]
+        [Description("Checks that pushing a load only creates the elements that have no adapter ID.")]
         public void DependencyOrder_CreateLoadHalfObjectsWithIds()
         {
             int objectCount = 10;
@@ -292,6 +303,7 @@ namespace BH.Tests.Adapter.Structure
         }
 
         [Test]
+        [Description("Checks that pushing a gravity load only creates the bars and panels that have no adapter ID.")]
         public void DependencyOrder_CreateGravityLoadHalfObjectsWithIds()
         {
             int objectCount = 10;
@@ -328,6 +340,7 @@ namespace BH.Tests.Adapter.Structure
         }
 
         [Test]
+        [Description("Checks that pushing the same objects again only updates those that have changed.")]
         public void UpdateOnlyChanged()
         {
             //Create some random objects
@@ -406,6 +419,7 @@ namespace BH.Tests.Adapter.Structure
         }
 
         [Test]
+        [Description("Checks that a push calls Create and Read only once per object type.")]
         public void CountCRUDCallsPerType()
         {
             List<object> inputObjects = new List<object>();
@@ -419,6 +433,7 @@ namespace BH.Tests.Adapter.Structure
         }
 
         [Test]
+        [Description("Checks the number of Create, Read and Update calls per object type when the same objects are pushed again with UpdateOnly.")]
         public void CountCRUDCallsPerType_UpdateOnly()
         {
             List<IBHoMObject> inputObjects = new List<IBHoMObject>();
@@ -440,6 +455,7 @@ namespace BH.Tests.Adapter.Structure
         }
 
         [Test]
+        [Description("Checks that pushing panels together with a load on them raises no duplicate BHoM_Guid warning.")]
         public void Preprocess_PanelLoads()
         {
             List<object> inputObjects = new List<object>();
@@ -457,6 +473,7 @@ namespace BH.Tests.Adapter.Structure
 
 
         [Test]
+        [Description("Checks that bars translated from the same bar, and so sharing its BHoM_Guid, are all created without a duplicate BHoM_Guid warning.")]
         public void Preprocess_PushTranslatedBars()
         {
             List<object> inputObjects = new List<object>();
@@ -485,6 +502,7 @@ namespace BH.Tests.Adapter.Structure
         }
 
         [Test]
+        [Description("Checks that pushing a load on panels that share the same BHoM_Guid raises a duplicate BHoM_Guid warning, as the load elements cannot be replaced.")]
         public void Preprocess_PanelLoadsDuplicateIds()
         {
             //All panels are set to have the same Guid, hence should not be able to rely on the replace mechanism
@@ -578,5 +596,6 @@ namespace BH.Tests.Adapter.Structure
         }
     }
 }
+
 
 

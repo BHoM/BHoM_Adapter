@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -38,6 +38,10 @@ namespace BH.Engine.Adapter
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Sets the adapter ID of an object by adding a fragment of the specified adapter ID type to it. If the id is already an instance of that type, it is added as is. Any existing fragment of the same type is replaced.")]
+        [Input("bHoMObject", "Object to set the adapter ID of.")]
+        [Input("adapterIdFragmentType", "Type of adapter ID fragment to create. Must implement IAdapterId.")]
+        [Input("id", "Value of the adapter ID, or an adapter ID fragment of the specified type.")]
         public static void SetAdapterId<T>(this IBHoMObject bHoMObject, Type adapterIdFragmentType, T id)
         {
             if(bHoMObject == null)
@@ -68,6 +72,9 @@ namespace BH.Engine.Adapter
             bHoMObject.Fragments.AddOrReplace(newAdapterIdFragment);
         }
 
+        [Description("Sets the adapter ID of an object by adding the adapter ID fragment to it. Any existing fragment of the same type is replaced.")]
+        [Input("bHoMObject", "Object to set the adapter ID of.")]
+        [Input("id", "Adapter ID fragment to add to the object.")]
         public static void SetAdapterId(this IBHoMObject bHoMObject, IAdapterId id)
         {
             if (bHoMObject == null)
@@ -80,6 +87,7 @@ namespace BH.Engine.Adapter
         }
     }
 }
+
 
 
 

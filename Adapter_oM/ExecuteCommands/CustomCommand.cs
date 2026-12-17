@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -35,9 +35,10 @@ namespace BH.oM.Adapter.Commands
         [Description("Name of the command to be executed by the external software.")]
         public virtual string Command { get; set; }
         [Description("Parameters needed by the external software to execute the command.")]
-        public Dictionary<string, object> Parameters { get; set; }
+        public virtual Dictionary<string, object> Parameters { get; set; }
     }
 }
+
 
 
 

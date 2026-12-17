@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -41,7 +41,10 @@ namespace BH.Engine.Adapter
 
         [Description("Returns the BHoMObject's Id of the provided FragmentType, casted to its type.\n" +
             "If more than one matching IdFragment is found, an error is returned.")]
+        [Input("bHoMObject", "Object to get the adapter ID from.")]
+        [Input("adapterIdFragmentType", "Type of adapter ID fragment to look for.")]
         [Input("notFoundWarning", "If true, a Warning is issued when no matching ID is found.")]
+        [Output("id", "Adapter ID of the object, cast to type T. The default value of T if no ID, or more than one ID, is found.")]
         public static T AdapterId<T>(this IBHoMObject bHoMObject, Type adapterIdFragmentType, bool notFoundWarning = true)
         {
             object id = AdapterIds(bHoMObject, adapterIdFragmentType);
@@ -77,6 +80,7 @@ namespace BH.Engine.Adapter
         }
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -45,6 +45,7 @@ using System.Threading.Tasks;
 using System.Reflection;
 using BH.Engine.Adapter;
 using BH.Engine.Base;
+using BH.oM.Base.Attributes;
 
 namespace BH.Tests.Adapter
 {
@@ -64,6 +65,9 @@ namespace BH.Tests.Adapter
         [Description("Useful e.g. to compare how many calls to Create are done with/without the caching mechanism.")]
         public Dictionary<Type, int> CallsToDeletePerType { get; set; } = new Dictionary<Type, int>();
 
+        [Description("Test adapter for structural objects. It records the objects and calls of each CRUD method instead of writing to any software.")]
+        [Input("cacheCRUDobjects", "If true, the adapter caches the objects read and created during a push.")]
+        [Output("adapter", "Test structural adapter.")]
         public StructuralAdapter(bool cacheCRUDobjects = true)
         {
             m_AdapterSettings = new AdapterSettings()
@@ -210,5 +214,6 @@ namespace BH.Tests.Adapter
         Dictionary<Type, int> m_nextId = new Dictionary<Type, int>();
     }
 }
+
 
 
