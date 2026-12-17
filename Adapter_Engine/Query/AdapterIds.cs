@@ -42,6 +42,9 @@ namespace BH.Engine.Adapter
         [Description("Returns the BHoMObject's Id of the provided FragmentType. " +
             "If more than one matching IdFragment is found, the method returns a List of all Ids of that type." +
             "If none is found, `null` is returned.")]
+        [Input("bHoMObject", "Object to get the adapter IDs from.")]
+        [Input("adapterIdFragmentType", "Type of adapter ID fragment to look for.")]
+        [Output("ids", "The matching ID if only one is found, a list of IDs if more than one is found, or null if none is found.")]
         public static object AdapterIds(this IBHoMObject bHoMObject, Type adapterIdFragmentType = null)
         {
             if(bHoMObject == null)

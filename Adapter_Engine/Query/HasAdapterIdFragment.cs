@@ -39,6 +39,10 @@ namespace BH.Engine.Adapter
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Checks whether an object has a fragment of the specified adapter ID type.")]
+        [Input("iBHoMObject", "Object to check.")]
+        [Input("fragmentType", "Type of adapter ID fragment to look for.")]
+        [Output("hasFragment", "True if the object has a fragment of the specified type. False if the object is null.")]
         public static bool HasAdapterIdFragment(this IBHoMObject iBHoMObject, Type fragmentType)
         {
             if (iBHoMObject == null)

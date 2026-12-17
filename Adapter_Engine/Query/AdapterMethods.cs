@@ -38,6 +38,7 @@ namespace BH.Engine.Adapter
         /***************************************************/
 
         [Description("Returns a list of MethodInfo with all methods contained in classes whose name ends with `Adapter`.")]
+        [Output("methods", "Methods declared in classes whose name ends with `Adapter`.")]
         public static List<MethodInfo> AdapterMethods()
         {
             // If the list exists already, return it

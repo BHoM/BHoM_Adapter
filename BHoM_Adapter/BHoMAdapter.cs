@@ -38,7 +38,7 @@ namespace BH.Adapter
 
         public Type AdapterIdFragmentType { get; set; }
 
-        [Description("Modules containing adapter functionality")]
+        [Description("Modules containing adapter functionality.")]
         public ModuleSet AdapterModules { get; set; } = new ModuleSet();
 
         [Description("Object comparers to be used within a specific Adapter." +

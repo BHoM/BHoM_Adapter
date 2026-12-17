@@ -44,6 +44,7 @@ namespace BH.Engine.Adapter
         [Input("objects", "Objects to get the dependency objects for.")]
         [Input("dependencyTypes", "List of types that have dependencies.")]
         [Input("adapter", "Adapter for which dependencies must be gathered.")]
+        [Output("dependencyObjects", "Dependency objects of the input objects, grouped by dependency type.")]
         public static Dictionary<Type, IEnumerable> GetDependencyObjects<T>(this IEnumerable<T> objects, List<Type> dependencyTypes, IBHoMAdapter adapter = null) where T : IBHoMObject
         {
             if (objects == null || !objects.Any() || dependencyTypes == null || !dependencyTypes.Any())

@@ -47,6 +47,7 @@ namespace BH.Engine.Adapter
         [Input("objects", "Objects to group and sort by priority order.")]
         [Input("pushType", "PushType provided in the Push.")]
         [Input("bHoMAdapter", "The PriorityTypes that define the order of the output will be gathered from this Adapter instance.")]
+        [Output("sortedObjects", "Groups of objects, with the groups of the adapter priority types moved to the front.")]
         public static List<Tuple<Type, PushType, IEnumerable<object>>> GetPrioritySortedObjects(this List<Tuple<Type, PushType, IEnumerable<object>>> objects, PushType pushType, IBHoMAdapter bHoMAdapter)
         {
             List<Type> priorityTypes = bHoMAdapter?.PriorityTypes;

@@ -45,6 +45,7 @@ namespace BH.Engine.Adapter
         [Input("objects", "Objects to group and sort by dependency order. The dependency of these objects will also be gathered recursively and included in the output.")]
         [Input("pushType", "PushType provided in the Push.")]
         [Input("bHoMAdapter", "The DependencyTypes that define the order of the output will be gathered from this Adapter instance.")]
+        [Output("sortedObjects", "Objects and their dependencies, grouped by type and push type and sorted in dependency order.")]
         public static List<Tuple<Type, PushType, IEnumerable<object>>> GetDependencySortedObjects(this IEnumerable<IBHoMObject> objects, PushType pushType, IBHoMAdapter bHoMAdapter)
         {
             if ((!objects?.Any() ?? true) || bHoMAdapter == null)
