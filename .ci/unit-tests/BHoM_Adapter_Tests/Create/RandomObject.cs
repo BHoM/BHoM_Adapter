@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -27,11 +27,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel;
 
 namespace BH.Adapter.Tests
 {
     public static partial class Create
     {
+        [Description("Creates a random object of type T. Returns the default value of T if T is an interface.")]
         public static T RandomObject<T>() where T : IObject
         {
             if (typeof(T).IsInterface)
@@ -41,5 +43,6 @@ namespace BH.Adapter.Tests
         }
     }
 }
+
 
 

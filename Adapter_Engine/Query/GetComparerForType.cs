@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -31,6 +31,7 @@ using System.Linq;
 using BH.oM.Adapter;
 using BH.Engine.Diffing;
 using BH.Engine.Base.Objects;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Adapter
 {
@@ -42,6 +43,9 @@ namespace BH.Engine.Adapter
         // These are support methods required by other methods in the Push process.
 
         [Description("Returns the comparer to be used with a certain object type.")]
+        [Input("bHoMAdapter", "Adapter whose comparers are used.")]
+        [Input("actionConfig", "Optional action config. If it allows hash comparison, a HashComparer is used when the adapter has no comparer for the type.")]
+        [Output("comparer", "Comparer for type T: the adapter comparer for the type or one of its interfaces, a HashComparer if the action config allows it, or the default equality comparer.")]
         public static IEqualityComparer<T> GetComparerForType<T>(this IBHoMAdapter bHoMAdapter, ActionConfig actionConfig = null) where T : IBHoMObject
         {
             Type type = typeof(T);
@@ -61,6 +65,7 @@ namespace BH.Engine.Adapter
         }
     }
 }
+
 
 
 

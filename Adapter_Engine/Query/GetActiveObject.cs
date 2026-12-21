@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -45,6 +45,7 @@ namespace BH.Engine.Adapter
         [Description("Returns the active objects of the program id specified. This allows the Marshal.GetActiveObject() \n" +
             "to be run within environments that use .NET Core such as Rhino 8.")]
         [Input("progID", "The program id to retrieve the active object of.")]
+        [Output("activeObject", "Running instance of the program with the given program id.")]
         public static Object GetActiveObject(String progID)
         {
             Object obj = null;
@@ -105,6 +106,7 @@ namespace BH.Engine.Adapter
 
     }
 }
+
 
 
 

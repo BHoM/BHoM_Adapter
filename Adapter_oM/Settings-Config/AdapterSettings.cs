@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,7 +37,7 @@ namespace BH.oM.Adapter
         public virtual bool WrapNonBHoMObjects { get; set; } = false;
 
         [Description("If your Toolkit does not support the Full Push (FullCRUD method), you can select another behaviour here (e.g. CreateOnly).")]
-        public PushType DefaultPushType { get; set; } = PushType.FullPush;
+        public virtual PushType DefaultPushType { get; set; } = PushType.FullPush;
 
         [Description("Deep clones the objects before Pushing them." +
             "As the objects get modified during the Push (e.g. their externalId is added to them)," +
@@ -49,7 +49,7 @@ namespace BH.oM.Adapter
         /****         Pull settings         *****/
         /****************************************/
 
-        public PullType DefaultPullType { get; set; } // no setting on this yet.
+        public virtual PullType DefaultPullType { get; set; } // no setting on this yet.
 
 
         /****************************************/
@@ -78,6 +78,7 @@ namespace BH.oM.Adapter
         public virtual bool CreateOnly_DistinctDependencies { get; set; } = true;
     }
 }
+
 
 
 
